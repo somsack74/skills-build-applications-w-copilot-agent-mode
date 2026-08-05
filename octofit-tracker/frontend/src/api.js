@@ -6,6 +6,10 @@ const apiBaseUrl = codespaceName
   : 'http://localhost:8000/api'
 
 export function buildApiUrl(resource, endpointPath = `/api/${resource}/`) {
+  if (endpointPath.startsWith('http')) {
+    return endpointPath
+  }
+
   return `${apiBaseUrl}${endpointPath.replace('/api', '')}`
 }
 

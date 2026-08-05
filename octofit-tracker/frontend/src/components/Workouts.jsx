@@ -1,9 +1,14 @@
 import { useApiCollection } from '../api'
 
+const codespaceName = import.meta.env.VITE_CODESPACE_NAME
+const workoutsEndpoint = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev/api/workouts/`
+  : 'http://localhost:8000/api/workouts/'
+
 function Workouts() {
   const { items: workouts, status, error, endpoint } = useApiCollection(
     'workouts',
-    '/api/workouts/',
+    workoutsEndpoint,
   )
 
   return (

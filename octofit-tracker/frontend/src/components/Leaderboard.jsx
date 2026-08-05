@@ -1,9 +1,14 @@
 import { useApiCollection } from '../api'
 
+const codespaceName = import.meta.env.VITE_CODESPACE_NAME
+const leaderboardEndpoint = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev/api/leaderboard/`
+  : 'http://localhost:8000/api/leaderboard/'
+
 function Leaderboard() {
   const { items: leaderboard, status, error, endpoint } = useApiCollection(
     'leaderboard',
-    '/api/leaderboard/',
+    leaderboardEndpoint,
   )
 
   return (
