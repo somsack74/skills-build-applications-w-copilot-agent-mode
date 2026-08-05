@@ -1,7 +1,10 @@
 import { useApiCollection } from '../api'
 
 function Activities() {
-  const { items: activities, status, error, endpoint } = useApiCollection('activities')
+  const { items: activities, status, error, endpoint } = useApiCollection(
+    'activities',
+    '/api/activities/',
+  )
 
   return (
     <section className="view-section">

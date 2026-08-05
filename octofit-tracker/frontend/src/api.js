@@ -5,8 +5,8 @@ const apiBaseUrl = codespaceName
   ? `https://${codespaceName}-8000.app.github.dev/api`
   : 'http://localhost:8000/api'
 
-export function buildApiUrl(resource) {
-  return `${apiBaseUrl}/${resource}/`
+export function buildApiUrl(resource, endpointPath = `/api/${resource}/`) {
+  return `${apiBaseUrl}${endpointPath.replace('/api', '')}`
 }
 
 function normalizeCollection(payload, resource) {
@@ -20,7 +20,7 @@ function normalizeCollection(payload, resource) {
   return collectionKey ? payload[collectionKey] : []
 }
 
-export function useApiCollection(resource) {
+export function useApiCollection(resource, endpointPath) {
   const [items, setItems] = useState([])
   const [status, setStatus] = useState('loading')
   const [error, setError] = useState('')
@@ -33,7 +33,7 @@ export function useApiCollection(resource) {
         setStatus('loading')
         setError('')
 
-        const response = await fetch(buildApiUrl(resource), {
+        const response = await fetch(buildApiUrl(resource, endpointPath), {
           signal: controller.signal,
         })
 
@@ -55,7 +55,7 @@ export function useApiCollection(resource) {
     loadResource()
 
     return () => controller.abort()
-  }, [resource])
+  }, [resource, endpointPath])
 
-  return { items, status, error, endpoint: buildApiUrl(resource) }
+  return { items, status, error, endpoint: buildApiUrl(resource, endpointPath) }
 }
