@@ -4,7 +4,7 @@ import './config/database';
 import apiRouter from './routes';
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = 8000;
 
 const codespaceName = process.env.CODESPACE_NAME;
 const baseUrl = codespaceName
