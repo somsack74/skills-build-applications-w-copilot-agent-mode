@@ -1,7 +1,10 @@
 import { useApiCollection } from '../api'
 
 function Leaderboard() {
-  const { items: leaderboard, status, error, endpoint } = useApiCollection('leaderboard')
+  const { items: leaderboard, status, error, endpoint } = useApiCollection(
+    'leaderboard',
+    '/api/leaderboard/',
+  )
 
   return (
     <section className="view-section">

@@ -1,7 +1,10 @@
 import { useApiCollection } from '../api'
 
 function Users() {
-  const { items: users, status, error, endpoint } = useApiCollection('users')
+  const { items: users, status, error, endpoint } = useApiCollection(
+    'users',
+    '/api/users/',
+  )
 
   return (
     <section className="view-section">

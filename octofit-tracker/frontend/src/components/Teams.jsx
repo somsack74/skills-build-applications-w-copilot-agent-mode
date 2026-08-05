@@ -1,7 +1,10 @@
 import { useApiCollection } from '../api'
 
 function Teams() {
-  const { items: teams, status, error, endpoint } = useApiCollection('teams')
+  const { items: teams, status, error, endpoint } = useApiCollection(
+    'teams',
+    '/api/teams/',
+  )
 
   return (
     <section className="view-section">
